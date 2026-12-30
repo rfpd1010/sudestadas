@@ -1,655 +1,285 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registro de Sudestadas - Los Pocitos</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#edf5fa;color:#17324d;font-family:Arial,sans-serif}
-header{background:#12618b;color:white;text-align:center;padding:28px 15px}
-header h1{margin:0 0 8px;font-size:26px}
-header p{margin:0;color:#d7edf8}
-main{max-width:760px;margin:22px auto;padding:0 14px}
-.card{background:white;padding:19px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #17324d12}
-h2{font-size:19px;margin:0 0 15px}
-label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
-input,textarea,select{width:100%;padding:12px;border:1px solid #cbdbe5;border-radius:8px;font-size:15px;background:white;color:#17324d}
-textarea{resize:vertical;min-height:65px}
-button{border:0;border-radius:8px;padding:11px 14px;background:#0879ac;color:white;font-size:14px;cursor:pointer}
-button:hover{background:#075e88}
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{width:100%;margin-top:15px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:#e7f4fb;padding:16px 9px;border-radius:10px;text-align:center}
-.stat strong{display:block;font-size:27px;color:#0879ac;margin-bottom:5px}
-.stat span{font-size:13px}
-.month{display:flex;justify-content:space-between;gap:10px;padding:11px 3px;border-bottom:1px solid #e7edf1}
-.month:last-child{border:0}
-.month strong{color:#0879ac;white-space:nowrap}
-.event{padding:13px 0;border-bottom:1px solid #e7edf1}
-.event:last-child{border:0}
-.event-date{font-weight:bold}
-.event-description{font-size:14px;color:#657989;margin-top:5px;white-space:pre-wrap}
-.delete{background:#d94b4b;font-size:12px;padding:7px 10px;margin-top:8px}
-.empty{text-align:center;color:#758999;padding:15px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.actions button{flex:1}
-.status{padding:12px;border-radius:9px;background:#e7f4fb;font-size:14px;line-height:1.5}
-.candidate{border:1px solid #d6e5ed;border-radius:10px;padding:13px;margin:10px 0}
-.candidate p{font-size:13px;color:#657989;line-height:1.5}
-.confirm{background:#218653}
-.muted{font-size:12px;color:#718493;line-height:1.5}
-.tag{display:inline-block;background:#e7f4fb;color:#0879ac;padding:5px 8px;border-radius:6px;font-size:12px}
-footer{text-align:center;color:#758999;font-size:12px;padding:20px}
-@media(max-width:390px){.month{font-size:13px}.stats{gap:7px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro de sudestadas — Los Pocitos</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#101820;--panel:#182631;--panel2:#203440;--text:#eef5f7;--muted:#a9bbc4;--accent:#54c5d5;--line:#314753;--ok:#8dd9a8;--warn:#ffd27b}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif}
+    main{width:min(960px,94%);margin:28px auto 60px} h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 5px}
+    h2{font-size:1.25rem;margin:0 0 14px} p{margin:6px 0 12px}.muted,.hint{color:var(--muted);font-size:.92rem}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .stat{background:var(--panel2);padding:15px;border-radius:12px}.stat strong{display:block;font-size:1.65rem;color:var(--accent)}
+    label{display:block;font-weight:600;margin:10px 0 5px} input,textarea,button{font:inherit}
+    input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0e1920;color:var(--text)}
+    textarea{min-height:85px;resize:vertical} button{border:0;border-radius:9px;padding:10px 15px;background:var(--accent);color:#07151a;font-weight:700;cursor:pointer;margin:8px 6px 0 0}
+    button.secondary{background:#344b58;color:var(--text)} button:disabled{opacity:.5;cursor:not-allowed}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row button{flex:0 0 auto}
+    .event{border-top:1px solid var(--line);padding:14px 0}.event:first-child{border-top:0}.event h3{margin:0 0 4px}
+    .media{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.media img,.media video{max-width:min(100%,280px);max-height:210px;border-radius:9px;background:#000}
+    .status{padding:10px 12px;border-radius:9px;background:#223844;margin-top:10px;white-space:pre-wrap}.hidden{display:none!important}
+    .candidate{border:1px solid #78633a;background:#332d20;border-radius:12px;padding:12px;margin:10px 0}
+    footer{color:var(--muted);font-size:.85rem;margin-top:25px}
+    @media(max-width:520px){main{width:92%}.panel{padding:14px}.row>*{flex-basis:100%}}
+  </style>
 </head>
 <body>
-
-<header>
-<h1>🌊 Registro de Sudestadas</h1>
-<p>Balneario Los Pocitos · Buenos Aires</p>
-</header>
-
 <main>
+  <header>
+    <h1>Registro de sudestadas</h1>
+    <p class="muted">Balneario Los Pocitos · Buenos Aires</p>
+    <p>Historial comunitario, estadísticas y seguimiento meteorológico.</p>
+  </header>
 
-<section class="card">
-<h2>📡 Monitor meteorológico</h2>
-<div id="estadoClima" class="status">
-Esperando consulta meteorológica...
-</div>
-<div class="actions" style="margin-top:12px">
-<button id="actualizarClima">Actualizar pronóstico</button>
-</div>
-<p class="muted">
-Se consultan viento, dirección, ráfagas, presión y lluvia.
-La detección es experimental y no constituye una alerta oficial.
-</p>
-<p class="muted" id="ultimaConsulta"></p>
-</section>
+  <section class="panel">
+    <h2>Estadísticas del registro</h2>
+    <div class="grid">
+      <div class="stat"><span class="muted">Sudestadas registradas</span><strong id="total">—</strong></div>
+      <div class="stat"><span class="muted">Promedio por mes</span><strong id="monthly">—</strong></div>
+      <div class="stat"><span class="muted">Intervalo medio</span><strong id="interval">—</strong></div>
+      <div class="stat"><span class="muted">Próxima estimación</span><strong id="next">—</strong></div>
+    </div>
+    <p class="hint" id="statsNote">Las estadísticas se calculan con los eventos cargados en el historial.</p>
+  </section>
 
-<section class="card">
-<h2>⚠️ Posibles sudestadas detectadas</h2>
-<div id="candidatos">
-<p class="empty">Consultando condiciones meteorológicas...</p>
-</div>
-</section>
+  <section class="panel">
+    <div class="row"><h2 style="margin:0">Historial</h2><button class="secondary" id="refreshBtn">Actualizar</button></div>
+    <div id="history"><p class="muted">Cargando registros…</p></div>
+  </section>
 
-<section class="card">
-<h2>➕ Registrar sudestada</h2>
-<form id="formulario">
-<label for="fecha">Fecha del evento</label>
-<input type="date" id="fecha" required>
+  <section class="panel">
+    <h2>¿Se aproxima una sudestada?</h2>
+    <p class="muted">Consulta el pronóstico y busca condiciones que podrían coincidir con una sudestada. Es una detección experimental, no una alerta oficial.</p>
+    <button id="checkWeather">Analizar pronóstico</button>
+    <div id="weatherStatus" class="status hidden"></div>
+    <div id="candidates"></div>
+  </section>
 
-<label for="descripcion">Observaciones (opcional)</label>
-<textarea id="descripcion" placeholder="Viento, lluvia, crecida, daños..."></textarea>
+  <section class="panel">
+    <h2>Agregar una sudestada</h2>
+    <p class="muted">Solo los colaboradores que inicien sesión pueden guardar registros. Cualquier visitante puede consultar el historial.</p>
+    <div id="loggedOut">
+      <label for="password">Contraseña de colaboradores</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Ingresá la contraseña">
+      <button id="loginBtn">Ingresar</button>
+      <p class="hint">No compartas esta contraseña públicamente.</p>
+    </div>
+    <div id="loggedIn" class="hidden">
+      <p id="loginInfo" class="muted">Sesión iniciada.</p>
+      <button class="secondary" id="logoutBtn">Cerrar sesión</button>
+      <form id="eventForm">
+        <label for="eventDate">Fecha de la sudestada</label>
+        <input id="eventDate" type="date" required>
+        <label for="description">Descripción (opcional)</label>
+        <textarea id="description" placeholder="Por ejemplo: viento fuerte del sudeste, lluvia, crecida…"></textarea>
+        <label for="files">Fotos o videos (opcional)</label>
+        <input id="files" type="file" accept="image/*,video/*" multiple>
+        <p class="hint">Los archivos se publican junto con el registro para que todos puedan verlos.</p>
+        <button id="saveBtn" type="submit">Guardar sudestada</button>
+      </form>
+    </div>
+    <div id="writeStatus" class="status hidden"></div>
+  </section>
 
-<button class="primary" type="submit">Registrar sudestada</button>
-</form>
-</section>
-
-<section class="card">
-<h2>📊 Estadísticas</h2>
-
-<label for="anio">Año de consulta</label>
-<select id="anio"></select>
-
-<div class="stats" style="margin-top:14px">
-<div class="stat">
-<strong id="total">0</strong>
-<span>Sudestadas del año</span>
-</div>
-<div class="stat">
-<strong id="promedioMes">0</strong>
-<span>Promedio mensual</span>
-</div>
-<div class="stat">
-<strong id="intervalo">—</strong>
-<span>Días entre sudestadas</span>
-</div>
-<div class="stat">
-<strong id="proxima">—</strong>
-<span>Próxima estimada</span>
-</div>
-</div>
-<p class="muted" id="detallePromedio"></p>
-</section>
-
-<section class="card">
-<h2>📅 Cantidad por mes</h2>
-<div id="meses"></div>
-</section>
-
-<section class="card">
-<h2>📈 Historial de eventos confirmados</h2>
-<label for="filtroMes">Filtrar por mes</label>
-<select id="filtroMes">
-<option value="todos">Todos los meses</option>
-<option value="0">Enero</option>
-<option value="1">Febrero</option>
-<option value="2">Marzo</option>
-<option value="3">Abril</option>
-<option value="4">Mayo</option>
-<option value="5">Junio</option>
-<option value="6">Julio</option>
-<option value="7">Agosto</option>
-<option value="8">Septiembre</option>
-<option value="9">Octubre</option>
-<option value="10">Noviembre</option>
-<option value="11">Diciembre</option>
-</select>
-<div id="historial"></div>
-</section>
-
-<section class="card">
-<h2>💾 Copias de seguridad</h2>
-<p class="muted">Exportá tus registros para conservarlos o pasarlos a otro dispositivo.</p>
-<div class="actions">
-<button id="exportar">Exportar datos</button>
-<button id="importar">Importar datos</button>
-</div>
-<input type="file" id="archivo" accept=".json,application/json" hidden>
-</section>
-
+  <footer>
+    Datos meteorológicos: Open-Meteo. La detección automática es orientativa y puede producir falsos positivos o no detectar algunos eventos. Confirmá siempre con observaciones locales y avisos oficiales.
+  </footer>
 </main>
 
-<footer>
-Datos meteorológicos: Open-Meteo · Registro local de sudestadas
-</footer>
-
 <script>
-const LAT = -40.43261;
-const LON = -62.42505;
-const ZONA = "America/Argentina/Buenos_Aires";
+(() => {
+  const SUPABASE_URL = "https://nmwweqdjgabmrfskwiug.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MIxtuZNnscUABUu6MzUi0g_pdGTv5Hj";
+  const SHARED_EMAIL = "muyingapereda@gmail.com";
+  const BUCKET = "sudestadas-media";
+  const LAT = -40.43261, LON = -62.42505;
 
-const MESES = [
-"Enero","Febrero","Marzo","Abril",
-"Mayo","Junio","Julio","Agosto",
-"Septiembre","Octubre","Noviembre","Diciembre"
-];
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  let events = [];
+  let pendingCandidates = [];
 
-const CLAVE = "registro_sudestadas_v2";
-
-let registros = cargarRegistros();
-let candidatos = [];
-
-const $ = id => document.getElementById(id);
-
-function cargarRegistros(){
-  try{
-    const datos = JSON.parse(localStorage.getItem(CLAVE) || "[]");
-    if(!Array.isArray(datos)) return [];
-    return datos.filter(r =>
-      r && typeof r.id === "string" &&
-      typeof r.fecha === "string" &&
-      /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
-      (typeof r.descripcion === "string" || r.descripcion === undefined)
-    );
-  }catch{
-    return [];
+  function showStatus(id, message, isError=false) {
+    const el=$(id); el.textContent=message; el.classList.remove("hidden");
+    el.style.border = isError ? "1px solid #c66" : "1px solid #496a78";
   }
-}
+  function hideStatus(id){$(id).classList.add("hidden");}
+  function formatDate(value) {
+    if(!value) return "Fecha desconocida";
+    const d = new Date(value+"T12:00:00");
+    return d.toLocaleDateString("es-AR",{day:"2-digit",month:"long",year:"numeric"});
+  }
+  function escapeText(value){return String(value ?? "");}
 
-function guardar(){
-  localStorage.setItem(CLAVE,JSON.stringify(registros));
-}
-
-function fechaLocal(){
-  const partes = new Intl.DateTimeFormat("en-CA",{
-    timeZone:ZONA,year:"numeric",month:"2-digit",day:"2-digit"
-  }).formatToParts(new Date());
-
-  const obtener = tipo => partes.find(p=>p.type===tipo).value;
-  return `${obtener("year")}-${obtener("month")}-${obtener("day")}`;
-}
-
-$("fecha").value = fechaLocal();
-
-function prepararAnios(){
-  const actual = Number(fechaLocal().slice(0,4));
-  const elegido = Number($("anio").value) || actual;
-  const lista = new Set([actual]);
-
-  registros.forEach(r=>lista.add(Number(r.fecha.slice(0,4))));
-
-  $("anio").innerHTML = "";
-
-  [...lista].sort((a,b)=>b-a).forEach(a=>{
-    const op = document.createElement("option");
-    op.value = a;
-    op.textContent = a;
-    $("anio").appendChild(op);
-  });
-
-  $("anio").value = lista.has(elegido) ? elegido : actual;
-}
-
-function formatoFecha(f){
-  const [a,m,d] = f.split("-");
-  return `${d}/${m}/${a}`;
-}
-
-function diasEntre(a,b){
-  const [aa,ma,da] = a.split("-").map(Number);
-  const [ab,mb,db] = b.split("-").map(Number);
-  const uno = Date.UTC(aa,ma-1,da);
-  const dos = Date.UTC(ab,mb-1,db);
-  return Math.round((dos-uno)/86400000);
-}
-
-$("formulario").addEventListener("submit",e=>{
-  e.preventDefault();
-
-  const f = $("fecha").value;
-  if(!f) return;
-
-  registros.push({
-    id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random()),
-    fecha:f,
-    descripcion:$("descripcion").value.trim(),
-    origen:"manual"
-  });
-
-  guardar();
-  $("descripcion").value="";
-  prepararAnios();
-  actualizar();
-});
-
-function actualizar(){
-  const año = Number($("anio").value);
-  const datos = registros
-    .filter(r=>Number(r.fecha.slice(0,4))===año)
-    .sort((a,b)=>a.fecha.localeCompare(b.fecha));
-
-  const hoy = fechaLocal();
-  const añoActual = Number(hoy.slice(0,4));
-  const mesActual = Number(hoy.slice(5,7));
-
-  // Promedio mensual
-  const mesesContados = año < añoActual ? 12 :
-    año === añoActual ? mesActual : 0;
-
-  const promedio = mesesContados
-    ? datos.length/mesesContados : 0;
-
-  $("total").textContent = datos.length;
-  $("promedioMes").textContent = promedio.toFixed(2);
-
-  $("detallePromedio").textContent =
-    mesesContados
-    ? `Cálculo: ${datos.length} eventos ÷ ${mesesContados} meses transcurridos.`
-    : "El año todavía no comenzó.";
-
-  // Intervalos entre eventos consecutivos
-  const todos = registros.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
-  const intervalos = [];
-
-  for(let i=1;i<datos.length;i++){
-    const d = diasEntre(datos[i-1].fecha,datos[i].fecha);
-    if(d>0) intervalos.push(d);
+  async function loadEvents() {
+    $("history").innerHTML='<p class="muted">Cargando registros…</p>';
+    const {data,error}=await db.from("sudestadas").select("*").order("fecha",{ascending:false});
+    if(error){$("history").textContent="No se pudo cargar el historial: "+error.message;return;}
+    events=data||[];
+    await renderHistory();
+    renderStats();
   }
 
-  const media = intervalos.length
-    ? intervalos.reduce((a,b)=>a+b,0)/intervalos.length
-    : null;
-
-  $("intervalo").textContent = media===null
-    ? "—" : media.toFixed(1)+" días";
-
-  // Estimación estadística de la próxima fecha
-  const anteriores = todos.filter(r=>r.fecha<=hoy);
-  const intervalosTodos = [];
-
-  for(let i=1;i<anteriores.length;i++){
-    const d=diasEntre(anteriores[i-1].fecha,anteriores[i].fecha);
-    if(d>0) intervalosTodos.push(d);
-  }
-
-  let estimacion = "—";
-
-  if(intervalosTodos.length && anteriores.length){
-    const promedioIntervalo =
-      intervalosTodos.reduce((a,b)=>a+b,0)/intervalosTodos.length;
-
-    const ultima = anteriores[anteriores.length-1].fecha;
-    const [a,m,d] = ultima.split("-").map(Number);
-
-    const proxima = new Date(Date.UTC(a,m-1,d));
-    proxima.setUTCDate(proxima.getUTCDate()+Math.round(promedioIntervalo));
-
-    estimacion = proxima.toLocaleDateString("es-AR",{
-      timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"
-    });
-  }
-
-  $("proxima").textContent=estimacion;
-
-  // Cantidad mensual
-  const contadores=Array(12).fill(0);
-
-  datos.forEach(r=>{
-    contadores[Number(r.fecha.slice(5,7))-1]++;
-  });
-
-  $("meses").innerHTML="";
-
-  MESES.forEach((mes,i)=>{
-    const fila=document.createElement("div");
-    fila.className="month";
-
-    const nombre=document.createElement("span");
-    nombre.textContent=mes;
-
-    const valor=document.createElement("strong");
-    valor.textContent=contadores[i]+" sudestadas";
-
-    fila.append(nombre,valor);
-    $("meses").appendChild(fila);
-  });
-
-  // Historial
-  const filtro=$("filtroMes").value;
-  const lista=datos.filter(r=>
-    filtro==="todos" ||
-    Number(r.fecha.slice(5,7))-1===Number(filtro)
-  ).reverse();
-
-  const historial=$("historial");
-  historial.innerHTML="";
-
-  if(!lista.length){
-    historial.textContent="No hay sudestadas registradas.";
-    historial.className="empty";
-  }else{
-    historial.className="";
-    lista.forEach(r=>{
-      const div=document.createElement("div");
-      div.className="event";
-
-      const titulo=document.createElement("div");
-      titulo.className="event-date";
-      titulo.textContent="🌊 "+formatoFecha(r.fecha);
-
-      const detalle=document.createElement("div");
-      detalle.className="event-description";
-      detalle.textContent=r.descripcion || "Sin observaciones";
-
-      const boton=document.createElement("button");
-      boton.className="delete";
-      boton.textContent="Eliminar";
-
-      boton.addEventListener("click",()=>{
-        if(confirm("¿Eliminar este registro?")){
-          registros=registros.filter(x=>x.id!==r.id);
-          guardar();
-          prepararAnios();
-          actualizar();
+  async function renderHistory() {
+    const root=$("history"); root.innerHTML="";
+    if(!events.length){root.innerHTML='<p class="muted">Todavía no hay sudestadas registradas.</p>';return;}
+    for(const ev of events){
+      const item=document.createElement("article"); item.className="event";
+      const title=document.createElement("h3"); title.textContent=formatDate(ev.fecha); item.appendChild(title);
+      const desc=document.createElement("p"); desc.textContent=ev.descripcion||"Sin descripción."; item.appendChild(desc);
+      const origin=document.createElement("p"); origin.className="hint"; origin.textContent=ev.origen==="automatico"?"Origen: detección meteorológica confirmada":"Origen: registro manual"; item.appendChild(origin);
+      const {data:files,error}=await db.from("archivos_sudestadas").select("*").eq("sudestada_id",ev.id).order("created_at");
+      if(!error && files && files.length){
+        const media=document.createElement("div"); media.className="media";
+        for(const f of files){
+          const {data}=db.storage.from(BUCKET).getPublicUrl(f.ruta);
+          const url=data.publicUrl;
+          let node;
+          if((f.tipo||"").startsWith("video/")){node=document.createElement("video");node.controls=true;node.preload="metadata";}
+          else {node=document.createElement("img");node.alt="Foto de la sudestada del "+formatDate(ev.fecha);node.loading="lazy";}
+          node.src=url; media.appendChild(node);
         }
-      });
-
-      div.append(titulo,detalle,boton);
-      historial.appendChild(div);
-    });
-  }
-}
-
-// Consulta meteorológica
-async function consultarClima(){
-  const estado=$("estadoClima");
-  const boton=$("actualizarClima");
-
-  boton.disabled=true;
-  estado.textContent="Consultando pronóstico meteorológico...";
-  $("candidatos").textContent="Analizando condiciones...";
-
-  try{
-    const variables=[
-      "wind_speed_10m",
-      "wind_direction_10m",
-      "wind_gusts_10m",
-      "pressure_msl",
-      "precipitation"
-    ].join(",");
-
-    const url =
-      "https://api.open-meteo.com/v1/forecast"+
-      `?latitude=${LAT}&longitude=${LON}`+
-      `&hourly=${variables}`+
-      "&forecast_days=16"+
-      `&timezone=${encodeURIComponent(ZONA)}`+
-      "&wind_speed_unit=kmh";
-
-    const respuesta=await fetch(url);
-
-    if(!respuesta.ok) throw new Error("Error HTTP "+respuesta.status);
-
-    const datos=await respuesta.json();
-    const h=datos.hourly;
-
-    if(!h || !h.time) throw new Error("Datos meteorológicos incompletos");
-
-    candidatos=analizarPronostico(h);
-
-    estado.textContent=
-      `Pronóstico actualizado correctamente. Se analizaron ${h.time.length} horas para Los Pocitos.`;
-
-    $("ultimaConsulta").textContent=
-      "Última consulta: "+new Date().toLocaleString("es-AR");
-
-    mostrarCandidatos();
-
-  }catch(error){
-    estado.textContent=
-      "No se pudo consultar el pronóstico. Revisá tu conexión e intentá nuevamente.";
-
-    $("candidatos").textContent=
-      "No hay datos suficientes para realizar la detección automática.";
-    console.error(error);
-  }finally{
-    boton.disabled=false;
-  }
-}
-
-function analizarPronostico(h){
-  const dias={};
-  const ahora=Date.now();
-
-  for(let i=0;i<h.time.length;i++){
-    const fechaHora=h.time[i];
-    const instante=new Date(fechaHora).getTime();
-
-    if(instante<ahora) continue;
-
-    const direccion=h.wind_direction_10m[i];
-    const viento=h.wind_speed_10m[i];
-    const rafaga=h.wind_gusts_10m[i];
-    const presion=h.pressure_msl[i];
-    const lluvia=h.precipitation[i];
-
-    if([direccion,viento,rafaga,presion,lluvia].some(v=>v===null || v===undefined))
-      continue;
-
-    // Dirección aproximada del sudeste:
-    // 90° a 180° (viento procedente del este/sudeste/sur).
-    const vientoSE=direccion>=90 && direccion<=180;
-
-    if(!vientoSE) continue;
-
-    // Comparar presión actual con la de seis horas antes.
-    const presionAnterior=i>=6 ? h.pressure_msl[i-6] : null;
-    const caidaPresion=presionAnterior!==null
-      ? presionAnterior-presion : 0;
-
-    let puntos=0;
-    const motivos=[];
-
-    if(viento>=25){
-      puntos++;
-      motivos.push("Viento sostenido del sector sudeste");
-    }
-
-    if(rafaga>=40){
-      puntos++;
-      motivos.push("Ráfagas fuertes");
-    }
-
-    if(caidaPresion>=2.5){
-      puntos++;
-      motivos.push("Descenso de presión");
-    }
-
-    if(lluvia>=2){
-      puntos++;
-      motivos.push("Precipitaciones");
-    }
-
-    // Se requiere viento del sector SE y al menos dos indicadores.
-    if(puntos>=2){
-      const dia=fechaHora.slice(0,10);
-
-      if(!dias[dia]){
-        dias[dia]={
-          fecha:dia,
-          puntos:0,
-          viento:0,
-          rafaga:0,
-          motivos:new Set()
-        };
+        item.appendChild(media);
       }
-
-      const evento=dias[dia];
-      evento.puntos=Math.max(evento.puntos,puntos);
-      evento.viento=Math.max(evento.viento,viento);
-      evento.rafaga=Math.max(evento.rafaga,rafaga);
-
-      motivos.forEach(m=>evento.motivos.add(m));
+      root.appendChild(item);
     }
   }
 
-  return Object.values(dias).sort((a,b)=>a.fecha.localeCompare(b.fecha));
-}
-
-function mostrarCandidatos(){
-  const contenedor=$("candidatos");
-  contenedor.innerHTML="";
-
-  if(!candidatos.length){
-    contenedor.textContent=
-      "No se detectaron combinaciones de condiciones que superen los criterios experimentales en el pronóstico disponible.";
-    contenedor.className="empty";
-    return;
+  function renderStats() {
+    const sorted=[...events].filter(e=>e.fecha).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+    $("total").textContent=sorted.length;
+    if(!sorted.length){
+      $("monthly").textContent="—";$("interval").textContent="—";$("next").textContent="—";
+      $("statsNote").textContent="Cuando haya registros, se calcularán los promedios.";
+      return;
+    }
+    const first=new Date(sorted[0].fecha+"T12:00:00"), last=new Date(sorted[sorted.length-1].fecha+"T12:00:00");
+    const months=Math.max(1,(last.getFullYear()-first.getFullYear())*12+last.getMonth()-first.getMonth()+1);
+    $("monthly").textContent=(sorted.length/months).toFixed(2);
+    if(sorted.length>=2){
+      let sum=0;
+      for(let i=1;i<sorted.length;i++) sum+=(new Date(sorted[i].fecha+"T12:00:00")-new Date(sorted[i-1].fecha+"T12:00:00"))/86400000;
+      const avg=sum/(sorted.length-1);
+      $("interval").textContent=avg.toFixed(1)+" días";
+      const estimate=new Date(last.getTime()+avg*86400000);
+      $("next").textContent=estimate.toLocaleDateString("es-AR",{day:"2-digit",month:"short",year:"numeric"});
+      $("statsNote").textContent="Estimación estadística basada en el intervalo medio entre los eventos registrados; no predice el tiempo meteorológico.";
+    } else {
+      $("interval").textContent="Faltan datos";$("next").textContent="Faltan datos";
+      $("statsNote").textContent="Se necesitan al menos dos eventos para calcular el intervalo y la próxima fecha estimada.";
+    }
   }
 
-  contenedor.className="";
+  async function updateAuthUI() {
+    const {data:{session}}=await db.auth.getSession();
+    $("loggedOut").classList.toggle("hidden",!!session);
+    $("loggedIn").classList.toggle("hidden",!session);
+    if(session) $("loginInfo").textContent="Sesión iniciada como colaborador.";
+  }
 
-  candidatos.forEach(c=>{
-    const div=document.createElement("div");
-    div.className="candidate";
-
-    const titulo=document.createElement("strong");
-    titulo.textContent="🌊 Posible evento: "+formatoFecha(c.fecha);
-
-    const info=document.createElement("p");
-    info.textContent=
-      `Viento máximo: ${c.viento.toFixed(1)} km/h. `+
-      `Ráfagas: ${c.rafaga.toFixed(1)} km/h. `+
-      `Indicadores: ${[...c.motivos].join(", ")}.`;
-
-    const aviso=document.createElement("p");
-    aviso.textContent=
-      "Es una detección automática preliminar. Necesita confirmación humana.";
-
-    const boton=document.createElement("button");
-    boton.className="confirm";
-    boton.textContent="Confirmar sudestada";
-
-    boton.addEventListener("click",()=>{
-      if(registros.some(r=>r.fecha===c.fecha)){
-        alert("Ya existe un registro para esa fecha.");
-        return;
-      }
-
-      registros.push({
-        id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        fecha:c.fecha,
-        descripcion:"Detectada automáticamente y confirmada por el usuario. "+
-          [...c.motivos].join(", "),
-        origen:"deteccion-confirmada"
-      });
-
-      guardar();
-      prepararAnios();
-      actualizar();
-
-      alert("Sudestada confirmada y agregada al historial.");
-      candidatos=candidatos.filter(x=>x.fecha!==c.fecha);
-      mostrarCandidatos();
-    });
-
-    div.append(titulo,info,aviso,boton);
-    contenedor.appendChild(div);
+  $("loginBtn").addEventListener("click",async()=>{
+    const password=$("password").value;
+    if(!password){showStatus("writeStatus","Ingresá la contraseña.",true);return;}
+    $("loginBtn").disabled=true;
+    const {error}=await db.auth.signInWithPassword({email:SHARED_EMAIL,password});
+    $("loginBtn").disabled=false;
+    if(error){showStatus("writeStatus","No se pudo iniciar sesión. Revisá la contraseña. ("+error.message+")",true);return;}
+    $("password").value="";hideStatus("writeStatus");await updateAuthUI();
   });
-}
+  $("logoutBtn").addEventListener("click",async()=>{
+    const {error}=await db.auth.signOut();
+    if(error) showStatus("writeStatus",error.message,true);
+    await updateAuthUI();
+  });
+  db.auth.onAuthStateChange(()=>updateAuthUI());
 
-// Filtros y botones
-$("anio").addEventListener("change",actualizar);
-$("filtroMes").addEventListener("change",actualizar);
-$("actualizarClima").addEventListener("click",consultarClima);
-
-// Exportar
-$("exportar").addEventListener("click",()=>{
-  const blob=new Blob(
-    [JSON.stringify(registros,null,2)],
-    {type:"application/json"}
-  );
-
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download="sudestadas-los-pocitos.json";
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-});
-
-// Importar
-$("importar").addEventListener("click",()=>$("archivo").click());
-
-$("archivo").addEventListener("change",async e=>{
-  const archivo=e.target.files[0];
-  if(!archivo)return;
-
-  try{
-    const datos=JSON.parse(await archivo.text());
-
-    const valido=Array.isArray(datos) && datos.every(r=>
-      r && typeof r.id==="string" &&
-      /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
-      (r.descripcion===undefined || typeof r.descripcion==="string")
-    );
-
-    if(!valido)throw new Error("Archivo inválido");
-
-    if(confirm("¿Reemplazar los registros actuales?")){
-      registros=datos;
-      guardar();
-      prepararAnios();
-      actualizar();
-      alert("Importación completada.");
+  async function uploadMedia(eventId, files) {
+    for(const file of files){
+      if(!file.type.startsWith("image/") && !file.type.startsWith("video/")) continue;
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=eventId+"/"+Date.now()+"_"+Math.random().toString(36).slice(2,8)+"_"+safeName;
+      const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+      if(upErr) throw new Error("Se guardó el registro, pero falló la subida de "+file.name+": "+upErr.message);
+      const {error:rowErr}=await db.from("archivos_sudestadas").insert({sudestada_id:eventId,nombre:file.name,ruta:path,tipo:file.type});
+      if(rowErr) throw new Error("El archivo se subió, pero no se pudo asociar al registro: "+rowErr.message);
     }
-  }catch{
-    alert("No se pudo importar el archivo.");
   }
 
-  e.target.value="";
-});
+  async function saveEvent(date,description,files,origin="manual") {
+    const {data,error}=await db.from("sudestadas").insert({fecha:date,descripcion,origen:origin}).select().single();
+    if(error) throw error;
+    if(files && files.length) await uploadMedia(data.id,files);
+    await loadEvents();
+  }
 
-// Inicio
-prepararAnios();
-actualizar();
-consultarClima();
+  $("eventForm").addEventListener("submit",async e=>{
+    e.preventDefault();hideStatus("writeStatus");
+    const date=$("eventDate").value, description=$("description").value.trim(), files=[...$("files").files];
+    if(!date){showStatus("writeStatus","Elegí una fecha.",true);return;}
+    $("saveBtn").disabled=true;
+    try{
+      await saveEvent(date,description,files,"manual");
+      $("eventForm").reset();showStatus("writeStatus","¡Sudestada guardada correctamente!");
+    }catch(err){showStatus("writeStatus","No se pudo completar el guardado: "+err.message,true);}
+    finally{$("saveBtn").disabled=false;}
+  });
+
+  $("refreshBtn").addEventListener("click",loadEvents);
+
+  function directionIsFromSE(deg){return deg>=90 && deg<=180;}
+  async function analyzeWeather() {
+    $("checkWeather").disabled=true;hideStatus("weatherStatus");$("candidates").innerHTML="";
+    showStatus("weatherStatus","Consultando el pronóstico…");
+    try{
+      const url="https://api.open-meteo.com/v1/forecast?latitude="+LAT+"&longitude="+LON+
+        "&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation"+
+        "&forecast_days=16&timezone=America%2FArgentina%2FBuenos_Aires";
+      const response=await fetch(url);
+      if(!response.ok) throw new Error("La consulta meteorológica respondió "+response.status);
+      const data=await response.json(), h=data.hourly;
+      const found=[];
+      for(let i=6;i<h.time.length;i++){
+        const dir=h.wind_direction_10m[i], wind=h.wind_speed_10m[i], gust=h.wind_gusts_10m[i], rain=h.precipitation[i];
+        const pressureDrop=h.pressure_msl[i-6]-h.pressure_msl[i];
+        const indicators=(wind>=25?1:0)+(gust>=40?1:0)+(pressureDrop>=2.5?1:0)+(rain>=2?1:0);
+        if(directionIsFromSE(dir) && indicators>=2){
+          const day=h.time[i].slice(0,10);
+          const existing=events.some(e=>e.fecha===day);
+          if(!existing && !found.some(x=>x.date===day)){
+            found.push({date:day,wind, gust, dir, rain, pressureDrop});
+          }
+        }
+      }
+      pendingCandidates=found.slice(0,5);
+      if(!pendingCandidates.length){
+        showStatus("weatherStatus","No se encontraron períodos que superen los criterios experimentales en el pronóstico de los próximos 16 días.");
+      } else {
+        showStatus("weatherStatus","Se encontraron posibles períodos. Revisalos y confirmá manualmente antes de agregarlos.");
+        for(const c of pendingCandidates){
+          const box=document.createElement("div");box.className="candidate";
+          const p=document.createElement("p");
+          p.textContent=formatDate(c.date)+" · Viento "+Math.round(c.wind)+" km/h · ráfagas "+Math.round(c.gust)+" km/h · lluvia "+c.rain+" mm · caída de presión en 6 h "+c.pressureDrop.toFixed(1)+" hPa.";
+          const b=document.createElement("button");b.textContent="Confirmar y registrar";b.addEventListener("click",async()=>{
+            const {data:{session}}=await db.auth.getSession();
+            if(!session){showStatus("weatherStatus","Para confirmar, primero iniciá sesión en la sección «Agregar una sudestada».",true);return;}
+            b.disabled=true;
+            try{await saveEvent(c.date,"Posible sudestada detectada en el pronóstico y confirmada por un colaborador.","","automatico");box.remove();showStatus("weatherStatus","Evento confirmado y guardado.");}
+            catch(err){b.disabled=false;showStatus("weatherStatus","No se pudo guardar: "+err.message,true);}
+          });
+          box.append(p,b);$("candidates").appendChild(box);
+        }
+      }
+    }catch(err){showStatus("weatherStatus","No se pudo analizar el pronóstico: "+err.message,true);}
+    finally{$("checkWeather").disabled=false;}
+  }
+  $("checkWeather").addEventListener("click",analyzeWeather);
+
+  $("eventDate").value=new Date().toLocaleDateString("en-CA");
+  updateAuthUI();loadEvents();
+})();
 </script>
 </body>
 </html>
