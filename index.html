@@ -3,506 +3,653 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Registro de Sudestadas</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de Sudestadas - Los Pocitos</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #edf5fa;
-  color: #17324d;
-}
-
-header {
-  background: #12618b;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-}
-
-header h1 {
-  margin: 0 0 8px;
-  font-size: 27px;
-}
-
-header p {
-  margin: 0;
-  color: #d7edf8;
-}
-
-main {
-  max-width: 700px;
-  margin: 22px auto;
-  padding: 0 14px;
-}
-
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 14px;
-  margin-bottom: 17px;
-  box-shadow: 0 3px 12px #17324d12;
-}
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  margin: 13px 0 6px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbdbe5;
-  border-radius: 8px;
-  font-size: 15px;
-  background: white;
-  color: #17324d;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 65px;
-}
-
-button {
-  border: none;
-  border-radius: 8px;
-  padding: 12px 16px;
-  background: #0879ac;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #075e88;
-}
-
-.primary {
-  width: 100%;
-  margin-top: 16px;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.stat {
-  background: #e7f4fb;
-  padding: 17px 10px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  font-size: 29px;
-  color: #0879ac;
-  margin-bottom: 5px;
-}
-
-.stat span {
-  font-size: 13px;
-}
-
-.month {
-  display: flex;
-  justify-content: space-between;
-  padding: 11px 3px;
-  border-bottom: 1px solid #e7edf1;
-}
-
-.month:last-child {
-  border-bottom: none;
-}
-
-.month strong {
-  color: #0879ac;
-}
-
-.event {
-  border-bottom: 1px solid #e7edf1;
-  padding: 13px 0;
-}
-
-.event:last-child {
-  border-bottom: none;
-}
-
-.event-date {
-  font-weight: bold;
-}
-
-.event-description {
-  font-size: 14px;
-  color: #657989;
-  margin-top: 5px;
-}
-
-.delete {
-  background: #d94b4b;
-  font-size: 12px;
-  padding: 7px 10px;
-  margin-top: 8px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.actions button {
-  flex: 1;
-  min-width: 130px;
-}
-
-.empty {
-  color: #758999;
-  text-align: center;
-  padding: 15px 0;
-}
-
-footer {
-  text-align: center;
-  color: #758999;
-  font-size: 12px;
-  padding: 20px;
-}
-
-@media (max-width: 400px) {
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#edf5fa;color:#17324d;font-family:Arial,sans-serif}
+header{background:#12618b;color:white;text-align:center;padding:28px 15px}
+header h1{margin:0 0 8px;font-size:26px}
+header p{margin:0;color:#d7edf8}
+main{max-width:760px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:19px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #17324d12}
+h2{font-size:19px;margin:0 0 15px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbdbe5;border-radius:8px;font-size:15px;background:white;color:#17324d}
+textarea{resize:vertical;min-height:65px}
+button{border:0;border-radius:8px;padding:11px 14px;background:#0879ac;color:white;font-size:14px;cursor:pointer}
+button:hover{background:#075e88}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{width:100%;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#e7f4fb;padding:16px 9px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:27px;color:#0879ac;margin-bottom:5px}
+.stat span{font-size:13px}
+.month{display:flex;justify-content:space-between;gap:10px;padding:11px 3px;border-bottom:1px solid #e7edf1}
+.month:last-child{border:0}
+.month strong{color:#0879ac;white-space:nowrap}
+.event{padding:13px 0;border-bottom:1px solid #e7edf1}
+.event:last-child{border:0}
+.event-date{font-weight:bold}
+.event-description{font-size:14px;color:#657989;margin-top:5px;white-space:pre-wrap}
+.delete{background:#d94b4b;font-size:12px;padding:7px 10px;margin-top:8px}
+.empty{text-align:center;color:#758999;padding:15px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button{flex:1}
+.status{padding:12px;border-radius:9px;background:#e7f4fb;font-size:14px;line-height:1.5}
+.candidate{border:1px solid #d6e5ed;border-radius:10px;padding:13px;margin:10px 0}
+.candidate p{font-size:13px;color:#657989;line-height:1.5}
+.confirm{background:#218653}
+.muted{font-size:12px;color:#718493;line-height:1.5}
+.tag{display:inline-block;background:#e7f4fb;color:#0879ac;padding:5px 8px;border-radius:6px;font-size:12px}
+footer{text-align:center;color:#758999;font-size:12px;padding:20px}
+@media(max-width:390px){.month{font-size:13px}.stats{gap:7px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>🌊 Registro de Sudestadas</h1>
-  <p>Seguimiento y estadísticas meteorológicas</p>
+<h1>🌊 Registro de Sudestadas</h1>
+<p>Balneario Los Pocitos · Buenos Aires</p>
 </header>
 
 <main>
 
 <section class="card">
-  <h2>Registrar sudestada</h2>
-
-  <form id="formulario">
-    <label for="fecha">Fecha</label>
-    <input type="date" id="fecha" required>
-
-    <label for="descripcion">Observaciones (opcional)</label>
-    <textarea id="descripcion"
-      placeholder="Ej. Viento fuerte, lluvia, crecida..."></textarea>
-
-    <button class="primary" type="submit">
-      + Registrar sudestada
-    </button>
-  </form>
+<h2>📡 Monitor meteorológico</h2>
+<div id="estadoClima" class="status">
+Esperando consulta meteorológica...
+</div>
+<div class="actions" style="margin-top:12px">
+<button id="actualizarClima">Actualizar pronóstico</button>
+</div>
+<p class="muted">
+Se consultan viento, dirección, ráfagas, presión y lluvia.
+La detección es experimental y no constituye una alerta oficial.
+</p>
+<p class="muted" id="ultimaConsulta"></p>
 </section>
 
 <section class="card">
-  <h2>Estadísticas</h2>
-
-  <label for="anio">Seleccionar año</label>
-  <select id="anio"></select>
-
-  <div class="stats" style="margin-top:15px">
-    <div class="stat">
-      <strong id="total">0</strong>
-      <span>Total de sudestadas</span>
-    </div>
-
-    <div class="stat">
-      <strong id="promedio">0</strong>
-      <span>Promedio mensual</span>
-    </div>
-  </div>
+<h2>⚠️ Posibles sudestadas detectadas</h2>
+<div id="candidatos">
+<p class="empty">Consultando condiciones meteorológicas...</p>
+</div>
 </section>
 
 <section class="card">
-  <h2>Sudestadas por mes</h2>
-  <div id="meses"></div>
+<h2>➕ Registrar sudestada</h2>
+<form id="formulario">
+<label for="fecha">Fecha del evento</label>
+<input type="date" id="fecha" required>
+
+<label for="descripcion">Observaciones (opcional)</label>
+<textarea id="descripcion" placeholder="Viento, lluvia, crecida, daños..."></textarea>
+
+<button class="primary" type="submit">Registrar sudestada</button>
+</form>
 </section>
 
 <section class="card">
-  <h2>Historial de sudestadas</h2>
+<h2>📊 Estadísticas</h2>
 
-  <label for="filtroMes">Filtrar por mes</label>
-  <select id="filtroMes">
-    <option value="todos">Todos los meses</option>
-    <option value="0">Enero</option>
-    <option value="1">Febrero</option>
-    <option value="2">Marzo</option>
-    <option value="3">Abril</option>
-    <option value="4">Mayo</option>
-    <option value="5">Junio</option>
-    <option value="6">Julio</option>
-    <option value="7">Agosto</option>
-    <option value="8">Septiembre</option>
-    <option value="9">Octubre</option>
-    <option value="10">Noviembre</option>
-    <option value="11">Diciembre</option>
-  </select>
+<label for="anio">Año de consulta</label>
+<select id="anio"></select>
 
-  <div id="historial"></div>
+<div class="stats" style="margin-top:14px">
+<div class="stat">
+<strong id="total">0</strong>
+<span>Sudestadas del año</span>
+</div>
+<div class="stat">
+<strong id="promedioMes">0</strong>
+<span>Promedio mensual</span>
+</div>
+<div class="stat">
+<strong id="intervalo">—</strong>
+<span>Días entre sudestadas</span>
+</div>
+<div class="stat">
+<strong id="proxima">—</strong>
+<span>Próxima estimada</span>
+</div>
+</div>
+<p class="muted" id="detallePromedio"></p>
 </section>
 
 <section class="card">
-  <h2>Copias de seguridad</h2>
-  <p style="font-size:13px;color:#657989">
-    Guardá tus registros en un archivo para poder recuperarlos
-    si cambiás de dispositivo o navegador.
-  </p>
+<h2>📅 Cantidad por mes</h2>
+<div id="meses"></div>
+</section>
 
-  <div class="actions">
-    <button id="exportar">Exportar datos</button>
-    <button id="importar">Importar datos</button>
-  </div>
+<section class="card">
+<h2>📈 Historial de eventos confirmados</h2>
+<label for="filtroMes">Filtrar por mes</label>
+<select id="filtroMes">
+<option value="todos">Todos los meses</option>
+<option value="0">Enero</option>
+<option value="1">Febrero</option>
+<option value="2">Marzo</option>
+<option value="3">Abril</option>
+<option value="4">Mayo</option>
+<option value="5">Junio</option>
+<option value="6">Julio</option>
+<option value="7">Agosto</option>
+<option value="8">Septiembre</option>
+<option value="9">Octubre</option>
+<option value="10">Noviembre</option>
+<option value="11">Diciembre</option>
+</select>
+<div id="historial"></div>
+</section>
 
-  <input type="file" id="archivo"
-    accept=".json,application/json" hidden>
+<section class="card">
+<h2>💾 Copias de seguridad</h2>
+<p class="muted">Exportá tus registros para conservarlos o pasarlos a otro dispositivo.</p>
+<div class="actions">
+<button id="exportar">Exportar datos</button>
+<button id="importar">Importar datos</button>
+</div>
+<input type="file" id="archivo" accept=".json,application/json" hidden>
 </section>
 
 </main>
 
 <footer>
-  Registro de Sudestadas · Datos guardados localmente
+Datos meteorológicos: Open-Meteo · Registro local de sudestadas
 </footer>
 
 <script>
+const LAT = -40.43261;
+const LON = -62.42505;
+const ZONA = "America/Argentina/Buenos_Aires";
+
 const MESES = [
-  "Enero", "Febrero", "Marzo", "Abril",
-  "Mayo", "Junio", "Julio", "Agosto",
-  "Septiembre", "Octubre", "Noviembre", "Diciembre"
+"Enero","Febrero","Marzo","Abril",
+"Mayo","Junio","Julio","Agosto",
+"Septiembre","Octubre","Noviembre","Diciembre"
 ];
 
-const CLAVE = "registro_sudestadas_v1";
+const CLAVE = "registro_sudestadas_v2";
 
-let registros = JSON.parse(
-  localStorage.getItem(CLAVE) || "[]"
-);
+let registros = cargarRegistros();
+let candidatos = [];
 
-const formulario = document.getElementById("formulario");
-const fecha = document.getElementById("fecha");
-const descripcion = document.getElementById("descripcion");
-const anio = document.getElementById("anio");
-const filtroMes = document.getElementById("filtroMes");
+const $ = id => document.getElementById(id);
 
-fecha.value = new Date().toLocaleDateString("en-CA");
-
-function guardar() {
-  localStorage.setItem(CLAVE, JSON.stringify(registros));
+function cargarRegistros(){
+  try{
+    const datos = JSON.parse(localStorage.getItem(CLAVE) || "[]");
+    if(!Array.isArray(datos)) return [];
+    return datos.filter(r =>
+      r && typeof r.id === "string" &&
+      typeof r.fecha === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
+      (typeof r.descripcion === "string" || r.descripcion === undefined)
+    );
+  }catch{
+    return [];
+  }
 }
 
-function prepararAnios() {
-  const actual = new Date().getFullYear();
-  const seleccionado = Number(anio.value) || actual;
-
-  const anios = new Set([actual]);
-
-  registros.forEach(r => {
-    anios.add(Number(r.fecha.substring(0, 4)));
-  });
-
-  anio.innerHTML = "";
-
-  [...anios].sort((a,b) => b-a).forEach(a => {
-    const opcion = document.createElement("option");
-    opcion.value = a;
-    opcion.textContent = a;
-    anio.appendChild(opcion);
-  });
-
-  anio.value = anios.has(seleccionado)
-    ? seleccionado
-    : actual;
+function guardar(){
+  localStorage.setItem(CLAVE,JSON.stringify(registros));
 }
 
-formulario.addEventListener("submit", e => {
+function fechaLocal(){
+  const partes = new Intl.DateTimeFormat("en-CA",{
+    timeZone:ZONA,year:"numeric",month:"2-digit",day:"2-digit"
+  }).formatToParts(new Date());
+
+  const obtener = tipo => partes.find(p=>p.type===tipo).value;
+  return `${obtener("year")}-${obtener("month")}-${obtener("day")}`;
+}
+
+$("fecha").value = fechaLocal();
+
+function prepararAnios(){
+  const actual = Number(fechaLocal().slice(0,4));
+  const elegido = Number($("anio").value) || actual;
+  const lista = new Set([actual]);
+
+  registros.forEach(r=>lista.add(Number(r.fecha.slice(0,4))));
+
+  $("anio").innerHTML = "";
+
+  [...lista].sort((a,b)=>b-a).forEach(a=>{
+    const op = document.createElement("option");
+    op.value = a;
+    op.textContent = a;
+    $("anio").appendChild(op);
+  });
+
+  $("anio").value = lista.has(elegido) ? elegido : actual;
+}
+
+function formatoFecha(f){
+  const [a,m,d] = f.split("-");
+  return `${d}/${m}/${a}`;
+}
+
+function diasEntre(a,b){
+  const [aa,ma,da] = a.split("-").map(Number);
+  const [ab,mb,db] = b.split("-").map(Number);
+  const uno = Date.UTC(aa,ma-1,da);
+  const dos = Date.UTC(ab,mb-1,db);
+  return Math.round((dos-uno)/86400000);
+}
+
+$("formulario").addEventListener("submit",e=>{
   e.preventDefault();
 
-  if (!fecha.value) return;
+  const f = $("fecha").value;
+  if(!f) return;
 
   registros.push({
-    id: Date.now().toString() + Math.random(),
-    fecha: fecha.value,
-    descripcion: descripcion.value.trim()
+    id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()+Math.random()),
+    fecha:f,
+    descripcion:$("descripcion").value.trim(),
+    origen:"manual"
   });
 
   guardar();
-  descripcion.value = "";
+  $("descripcion").value="";
   prepararAnios();
   actualizar();
 });
 
-function actualizar() {
-  const año = Number(anio.value);
-  const datos = registros.filter(r =>
-    Number(r.fecha.substring(0,4)) === año
-  );
+function actualizar(){
+  const año = Number($("anio").value);
+  const datos = registros
+    .filter(r=>Number(r.fecha.slice(0,4))===año)
+    .sort((a,b)=>a.fecha.localeCompare(b.fecha));
 
-  const total = datos.length;
+  const hoy = fechaLocal();
+  const añoActual = Number(hoy.slice(0,4));
+  const mesActual = Number(hoy.slice(5,7));
 
-  const hoy = new Date();
-  const mesesTranscurridos =
-    año < hoy.getFullYear() ? 12 :
-    año === hoy.getFullYear() ? hoy.getMonth() + 1 : 0;
+  // Promedio mensual
+  const mesesContados = año < añoActual ? 12 :
+    año === añoActual ? mesActual : 0;
 
-  const promedio = mesesTranscurridos
-    ? (total / mesesTranscurridos).toFixed(2)
-    : "0";
+  const promedio = mesesContados
+    ? datos.length/mesesContados : 0;
 
-  document.getElementById("total").textContent = total;
-  document.getElementById("promedio").textContent = promedio;
+  $("total").textContent = datos.length;
+  $("promedioMes").textContent = promedio.toFixed(2);
 
-  // Estadísticas mensuales
-  const contadores = Array(12).fill(0);
+  $("detallePromedio").textContent =
+    mesesContados
+    ? `Cálculo: ${datos.length} eventos ÷ ${mesesContados} meses transcurridos.`
+    : "El año todavía no comenzó.";
 
-  datos.forEach(r => {
-    const mes = Number(r.fecha.substring(5,7)) - 1;
-    contadores[mes]++;
+  // Intervalos entre eventos consecutivos
+  const todos = registros.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const intervalos = [];
+
+  for(let i=1;i<datos.length;i++){
+    const d = diasEntre(datos[i-1].fecha,datos[i].fecha);
+    if(d>0) intervalos.push(d);
+  }
+
+  const media = intervalos.length
+    ? intervalos.reduce((a,b)=>a+b,0)/intervalos.length
+    : null;
+
+  $("intervalo").textContent = media===null
+    ? "—" : media.toFixed(1)+" días";
+
+  // Estimación estadística de la próxima fecha
+  const anteriores = todos.filter(r=>r.fecha<=hoy);
+  const intervalosTodos = [];
+
+  for(let i=1;i<anteriores.length;i++){
+    const d=diasEntre(anteriores[i-1].fecha,anteriores[i].fecha);
+    if(d>0) intervalosTodos.push(d);
+  }
+
+  let estimacion = "—";
+
+  if(intervalosTodos.length && anteriores.length){
+    const promedioIntervalo =
+      intervalosTodos.reduce((a,b)=>a+b,0)/intervalosTodos.length;
+
+    const ultima = anteriores[anteriores.length-1].fecha;
+    const [a,m,d] = ultima.split("-").map(Number);
+
+    const proxima = new Date(Date.UTC(a,m-1,d));
+    proxima.setUTCDate(proxima.getUTCDate()+Math.round(promedioIntervalo));
+
+    estimacion = proxima.toLocaleDateString("es-AR",{
+      timeZone:"UTC",day:"2-digit",month:"2-digit",year:"numeric"
+    });
+  }
+
+  $("proxima").textContent=estimacion;
+
+  // Cantidad mensual
+  const contadores=Array(12).fill(0);
+
+  datos.forEach(r=>{
+    contadores[Number(r.fecha.slice(5,7))-1]++;
   });
 
-  document.getElementById("meses").innerHTML =
-    MESES.map((mes,i) => `
-      <div class="month">
-        <span>${mes}</span>
-        <strong>${contadores[i]} sudestadas</strong>
-      </div>
-    `).join("");
+  $("meses").innerHTML="";
+
+  MESES.forEach((mes,i)=>{
+    const fila=document.createElement("div");
+    fila.className="month";
+
+    const nombre=document.createElement("span");
+    nombre.textContent=mes;
+
+    const valor=document.createElement("strong");
+    valor.textContent=contadores[i]+" sudestadas";
+
+    fila.append(nombre,valor);
+    $("meses").appendChild(fila);
+  });
 
   // Historial
-  const mesElegido = filtroMes.value;
+  const filtro=$("filtroMes").value;
+  const lista=datos.filter(r=>
+    filtro==="todos" ||
+    Number(r.fecha.slice(5,7))-1===Number(filtro)
+  ).reverse();
 
-  const filtrados = datos
-    .filter(r => mesElegido === "todos" ||
-      Number(r.fecha.substring(5,7)) - 1 === Number(mesElegido))
-    .sort((a,b) => b.fecha.localeCompare(a.fecha));
+  const historial=$("historial");
+  historial.innerHTML="";
 
-  const historial = document.getElementById("historial");
+  if(!lista.length){
+    historial.textContent="No hay sudestadas registradas.";
+    historial.className="empty";
+  }else{
+    historial.className="";
+    lista.forEach(r=>{
+      const div=document.createElement("div");
+      div.className="event";
 
-  if (!filtrados.length) {
-    historial.innerHTML =
-      '<p class="empty">No hay sudestadas registradas.</p>';
+      const titulo=document.createElement("div");
+      titulo.className="event-date";
+      titulo.textContent="🌊 "+formatoFecha(r.fecha);
+
+      const detalle=document.createElement("div");
+      detalle.className="event-description";
+      detalle.textContent=r.descripcion || "Sin observaciones";
+
+      const boton=document.createElement("button");
+      boton.className="delete";
+      boton.textContent="Eliminar";
+
+      boton.addEventListener("click",()=>{
+        if(confirm("¿Eliminar este registro?")){
+          registros=registros.filter(x=>x.id!==r.id);
+          guardar();
+          prepararAnios();
+          actualizar();
+        }
+      });
+
+      div.append(titulo,detalle,boton);
+      historial.appendChild(div);
+    });
+  }
+}
+
+// Consulta meteorológica
+async function consultarClima(){
+  const estado=$("estadoClima");
+  const boton=$("actualizarClima");
+
+  boton.disabled=true;
+  estado.textContent="Consultando pronóstico meteorológico...";
+  $("candidatos").textContent="Analizando condiciones...";
+
+  try{
+    const variables=[
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "wind_gusts_10m",
+      "pressure_msl",
+      "precipitation"
+    ].join(",");
+
+    const url =
+      "https://api.open-meteo.com/v1/forecast"+
+      `?latitude=${LAT}&longitude=${LON}`+
+      `&hourly=${variables}`+
+      "&forecast_days=16"+
+      `&timezone=${encodeURIComponent(ZONA)}`+
+      "&wind_speed_unit=kmh";
+
+    const respuesta=await fetch(url);
+
+    if(!respuesta.ok) throw new Error("Error HTTP "+respuesta.status);
+
+    const datos=await respuesta.json();
+    const h=datos.hourly;
+
+    if(!h || !h.time) throw new Error("Datos meteorológicos incompletos");
+
+    candidatos=analizarPronostico(h);
+
+    estado.textContent=
+      `Pronóstico actualizado correctamente. Se analizaron ${h.time.length} horas para Los Pocitos.`;
+
+    $("ultimaConsulta").textContent=
+      "Última consulta: "+new Date().toLocaleString("es-AR");
+
+    mostrarCandidatos();
+
+  }catch(error){
+    estado.textContent=
+      "No se pudo consultar el pronóstico. Revisá tu conexión e intentá nuevamente.";
+
+    $("candidatos").textContent=
+      "No hay datos suficientes para realizar la detección automática.";
+    console.error(error);
+  }finally{
+    boton.disabled=false;
+  }
+}
+
+function analizarPronostico(h){
+  const dias={};
+  const ahora=Date.now();
+
+  for(let i=0;i<h.time.length;i++){
+    const fechaHora=h.time[i];
+    const instante=new Date(fechaHora).getTime();
+
+    if(instante<ahora) continue;
+
+    const direccion=h.wind_direction_10m[i];
+    const viento=h.wind_speed_10m[i];
+    const rafaga=h.wind_gusts_10m[i];
+    const presion=h.pressure_msl[i];
+    const lluvia=h.precipitation[i];
+
+    if([direccion,viento,rafaga,presion,lluvia].some(v=>v===null || v===undefined))
+      continue;
+
+    // Dirección aproximada del sudeste:
+    // 90° a 180° (viento procedente del este/sudeste/sur).
+    const vientoSE=direccion>=90 && direccion<=180;
+
+    if(!vientoSE) continue;
+
+    // Comparar presión actual con la de seis horas antes.
+    const presionAnterior=i>=6 ? h.pressure_msl[i-6] : null;
+    const caidaPresion=presionAnterior!==null
+      ? presionAnterior-presion : 0;
+
+    let puntos=0;
+    const motivos=[];
+
+    if(viento>=25){
+      puntos++;
+      motivos.push("Viento sostenido del sector sudeste");
+    }
+
+    if(rafaga>=40){
+      puntos++;
+      motivos.push("Ráfagas fuertes");
+    }
+
+    if(caidaPresion>=2.5){
+      puntos++;
+      motivos.push("Descenso de presión");
+    }
+
+    if(lluvia>=2){
+      puntos++;
+      motivos.push("Precipitaciones");
+    }
+
+    // Se requiere viento del sector SE y al menos dos indicadores.
+    if(puntos>=2){
+      const dia=fechaHora.slice(0,10);
+
+      if(!dias[dia]){
+        dias[dia]={
+          fecha:dia,
+          puntos:0,
+          viento:0,
+          rafaga:0,
+          motivos:new Set()
+        };
+      }
+
+      const evento=dias[dia];
+      evento.puntos=Math.max(evento.puntos,puntos);
+      evento.viento=Math.max(evento.viento,viento);
+      evento.rafaga=Math.max(evento.rafaga,rafaga);
+
+      motivos.forEach(m=>evento.motivos.add(m));
+    }
+  }
+
+  return Object.values(dias).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+}
+
+function mostrarCandidatos(){
+  const contenedor=$("candidatos");
+  contenedor.innerHTML="";
+
+  if(!candidatos.length){
+    contenedor.textContent=
+      "No se detectaron combinaciones de condiciones que superen los criterios experimentales en el pronóstico disponible.";
+    contenedor.className="empty";
     return;
   }
 
-  historial.innerHTML = "";
+  contenedor.className="";
 
-  filtrados.forEach(r => {
-    const elemento = document.createElement("div");
-    elemento.className = "event";
+  candidatos.forEach(c=>{
+    const div=document.createElement("div");
+    div.className="candidate";
 
-    const partes = r.fecha.split("-");
-    const fechaTexto = `${partes[2]}/${partes[1]}/${partes[0]}`;
+    const titulo=document.createElement("strong");
+    titulo.textContent="🌊 Posible evento: "+formatoFecha(c.fecha);
 
-    const fechaElemento = document.createElement("div");
-    fechaElemento.className = "event-date";
-    fechaElemento.textContent = "🌊 " + fechaTexto;
+    const info=document.createElement("p");
+    info.textContent=
+      `Viento máximo: ${c.viento.toFixed(1)} km/h. `+
+      `Ráfagas: ${c.rafaga.toFixed(1)} km/h. `+
+      `Indicadores: ${[...c.motivos].join(", ")}.`;
 
-    elemento.appendChild(fechaElemento);
+    const aviso=document.createElement("p");
+    aviso.textContent=
+      "Es una detección automática preliminar. Necesita confirmación humana.";
 
-    if (r.descripcion) {
-      const detalle = document.createElement("div");
-      detalle.className = "event-description";
-      detalle.textContent = r.descripcion;
-      elemento.appendChild(detalle);
-    }
+    const boton=document.createElement("button");
+    boton.className="confirm";
+    boton.textContent="Confirmar sudestada";
 
-    const boton = document.createElement("button");
-    boton.className = "delete";
-    boton.textContent = "Eliminar registro";
-
-    boton.addEventListener("click", () => {
-      if (confirm("¿Eliminar esta sudestada?")) {
-        registros = registros.filter(x => x.id !== r.id);
-        guardar();
-        actualizar();
+    boton.addEventListener("click",()=>{
+      if(registros.some(r=>r.fecha===c.fecha)){
+        alert("Ya existe un registro para esa fecha.");
+        return;
       }
-    });
 
-    elemento.appendChild(boton);
-    historial.appendChild(elemento);
-  });
-}
+      registros.push({
+        id:crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        fecha:c.fecha,
+        descripcion:"Detectada automáticamente y confirmada por el usuario. "+
+          [...c.motivos].join(", "),
+        origen:"deteccion-confirmada"
+      });
 
-anio.addEventListener("change", actualizar);
-filtroMes.addEventListener("change", actualizar);
-
-// Exportar
-document.getElementById("exportar").addEventListener("click", () => {
-  const archivo = new Blob(
-    [JSON.stringify(registros, null, 2)],
-    {type: "application/json"}
-  );
-
-  const url = URL.createObjectURL(archivo);
-  const enlace = document.createElement("a");
-
-  enlace.href = url;
-  enlace.download = "registro-sudestadas.json";
-  enlace.click();
-
-  URL.revokeObjectURL(url);
-});
-
-// Importar
-document.getElementById("importar").addEventListener("click", () => {
-  document.getElementById("archivo").click();
-});
-
-document.getElementById("archivo").addEventListener("change", async e => {
-  const archivo = e.target.files[0];
-  if (!archivo) return;
-
-  try {
-    const datos = JSON.parse(await archivo.text());
-
-    if (!Array.isArray(datos) ||
-        !datos.every(r =>
-          typeof r.id === "string" &&
-          /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
-          (r.descripcion === undefined ||
-           typeof r.descripcion === "string")
-        )) {
-      throw new Error("Archivo inválido");
-    }
-
-    if (confirm("¿Reemplazar los registros actuales con los del archivo?")) {
-      registros = datos;
       guardar();
       prepararAnios();
       actualizar();
-      alert("Datos importados correctamente.");
+
+      alert("Sudestada confirmada y agregada al historial.");
+      candidatos=candidatos.filter(x=>x.fecha!==c.fecha);
+      mostrarCandidatos();
+    });
+
+    div.append(titulo,info,aviso,boton);
+    contenedor.appendChild(div);
+  });
+}
+
+// Filtros y botones
+$("anio").addEventListener("change",actualizar);
+$("filtroMes").addEventListener("change",actualizar);
+$("actualizarClima").addEventListener("click",consultarClima);
+
+// Exportar
+$("exportar").addEventListener("click",()=>{
+  const blob=new Blob(
+    [JSON.stringify(registros,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="sudestadas-los-pocitos.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+// Importar
+$("importar").addEventListener("click",()=>$("archivo").click());
+
+$("archivo").addEventListener("change",async e=>{
+  const archivo=e.target.files[0];
+  if(!archivo)return;
+
+  try{
+    const datos=JSON.parse(await archivo.text());
+
+    const valido=Array.isArray(datos) && datos.every(r=>
+      r && typeof r.id==="string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
+      (r.descripcion===undefined || typeof r.descripcion==="string")
+    );
+
+    if(!valido)throw new Error("Archivo inválido");
+
+    if(confirm("¿Reemplazar los registros actuales?")){
+      registros=datos;
+      guardar();
+      prepararAnios();
+      actualizar();
+      alert("Importación completada.");
     }
-  } catch {
+  }catch{
     alert("No se pudo importar el archivo.");
   }
 
-  e.target.value = "";
+  e.target.value="";
 });
 
+// Inicio
 prepararAnios();
 actualizar();
+consultarClima();
 </script>
-
 </body>
 </html>
