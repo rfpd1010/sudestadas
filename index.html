@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de Sudestadas</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #edf5fa;
+  color: #17324d;
+}
+
+header {
+  background: #12618b;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+}
+
+header p {
+  margin: 0;
+  color: #d7edf8;
+}
+
+main {
+  max-width: 700px;
+  margin: 22px auto;
+  padding: 0 14px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 17px;
+  box-shadow: 0 3px 12px #17324d12;
+}
+
+h2 {
+  font-size: 19px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbdbe5;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #17324d;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  background: #0879ac;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #075e88;
+}
+
+.primary {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  background: #e7f4fb;
+  padding: 17px 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  font-size: 29px;
+  color: #0879ac;
+  margin-bottom: 5px;
+}
+
+.stat span {
+  font-size: 13px;
+}
+
+.month {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 3px;
+  border-bottom: 1px solid #e7edf1;
+}
+
+.month:last-child {
+  border-bottom: none;
+}
+
+.month strong {
+  color: #0879ac;
+}
+
+.event {
+  border-bottom: 1px solid #e7edf1;
+  padding: 13px 0;
+}
+
+.event:last-child {
+  border-bottom: none;
+}
+
+.event-date {
+  font-weight: bold;
+}
+
+.event-description {
+  font-size: 14px;
+  color: #657989;
+  margin-top: 5px;
+}
+
+.delete {
+  background: #d94b4b;
+  font-size: 12px;
+  padding: 7px 10px;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  flex: 1;
+  min-width: 130px;
+}
+
+.empty {
+  color: #758999;
+  text-align: center;
+  padding: 15px 0;
+}
+
+footer {
+  text-align: center;
+  color: #758999;
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 400px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌊 Registro de Sudestadas</h1>
+  <p>Seguimiento y estadísticas meteorológicas</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Registrar sudestada</h2>
+
+  <form id="formulario">
+    <label for="fecha">Fecha</label>
+    <input type="date" id="fecha" required>
+
+    <label for="descripcion">Observaciones (opcional)</label>
+    <textarea id="descripcion"
+      placeholder="Ej. Viento fuerte, lluvia, crecida..."></textarea>
+
+    <button class="primary" type="submit">
+      + Registrar sudestada
+    </button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Estadísticas</h2>
+
+  <label for="anio">Seleccionar año</label>
+  <select id="anio"></select>
+
+  <div class="stats" style="margin-top:15px">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <span>Total de sudestadas</span>
+    </div>
+
+    <div class="stat">
+      <strong id="promedio">0</strong>
+      <span>Promedio mensual</span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Sudestadas por mes</h2>
+  <div id="meses"></div>
+</section>
+
+<section class="card">
+  <h2>Historial de sudestadas</h2>
+
+  <label for="filtroMes">Filtrar por mes</label>
+  <select id="filtroMes">
+    <option value="todos">Todos los meses</option>
+    <option value="0">Enero</option>
+    <option value="1">Febrero</option>
+    <option value="2">Marzo</option>
+    <option value="3">Abril</option>
+    <option value="4">Mayo</option>
+    <option value="5">Junio</option>
+    <option value="6">Julio</option>
+    <option value="7">Agosto</option>
+    <option value="8">Septiembre</option>
+    <option value="9">Octubre</option>
+    <option value="10">Noviembre</option>
+    <option value="11">Diciembre</option>
+  </select>
+
+  <div id="historial"></div>
+</section>
+
+<section class="card">
+  <h2>Copias de seguridad</h2>
+  <p style="font-size:13px;color:#657989">
+    Guardá tus registros en un archivo para poder recuperarlos
+    si cambiás de dispositivo o navegador.
+  </p>
+
+  <div class="actions">
+    <button id="exportar">Exportar datos</button>
+    <button id="importar">Importar datos</button>
+  </div>
+
+  <input type="file" id="archivo"
+    accept=".json,application/json" hidden>
+</section>
+
+</main>
+
+<footer>
+  Registro de Sudestadas · Datos guardados localmente
+</footer>
+
+<script>
+const MESES = [
+  "Enero", "Febrero", "Marzo", "Abril",
+  "Mayo", "Junio", "Julio", "Agosto",
+  "Septiembre", "Octubre", "Noviembre", "Diciembre"
+];
+
+const CLAVE = "registro_sudestadas_v1";
+
+let registros = JSON.parse(
+  localStorage.getItem(CLAVE) || "[]"
+);
+
+const formulario = document.getElementById("formulario");
+const fecha = document.getElementById("fecha");
+const descripcion = document.getElementById("descripcion");
+const anio = document.getElementById("anio");
+const filtroMes = document.getElementById("filtroMes");
+
+fecha.value = new Date().toLocaleDateString("en-CA");
+
+function guardar() {
+  localStorage.setItem(CLAVE, JSON.stringify(registros));
+}
+
+function prepararAnios() {
+  const actual = new Date().getFullYear();
+  const seleccionado = Number(anio.value) || actual;
+
+  const anios = new Set([actual]);
+
+  registros.forEach(r => {
+    anios.add(Number(r.fecha.substring(0, 4)));
+  });
+
+  anio.innerHTML = "";
+
+  [...anios].sort((a,b) => b-a).forEach(a => {
+    const opcion = document.createElement("option");
+    opcion.value = a;
+    opcion.textContent = a;
+    anio.appendChild(opcion);
+  });
+
+  anio.value = anios.has(seleccionado)
+    ? seleccionado
+    : actual;
+}
+
+formulario.addEventListener("submit", e => {
+  e.preventDefault();
+
+  if (!fecha.value) return;
+
+  registros.push({
+    id: Date.now().toString() + Math.random(),
+    fecha: fecha.value,
+    descripcion: descripcion.value.trim()
+  });
+
+  guardar();
+  descripcion.value = "";
+  prepararAnios();
+  actualizar();
+});
+
+function actualizar() {
+  const año = Number(anio.value);
+  const datos = registros.filter(r =>
+    Number(r.fecha.substring(0,4)) === año
+  );
+
+  const total = datos.length;
+
+  const hoy = new Date();
+  const mesesTranscurridos =
+    año < hoy.getFullYear() ? 12 :
+    año === hoy.getFullYear() ? hoy.getMonth() + 1 : 0;
+
+  const promedio = mesesTranscurridos
+    ? (total / mesesTranscurridos).toFixed(2)
+    : "0";
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("promedio").textContent = promedio;
+
+  // Estadísticas mensuales
+  const contadores = Array(12).fill(0);
+
+  datos.forEach(r => {
+    const mes = Number(r.fecha.substring(5,7)) - 1;
+    contadores[mes]++;
+  });
+
+  document.getElementById("meses").innerHTML =
+    MESES.map((mes,i) => `
+      <div class="month">
+        <span>${mes}</span>
+        <strong>${contadores[i]} sudestadas</strong>
+      </div>
+    `).join("");
+
+  // Historial
+  const mesElegido = filtroMes.value;
+
+  const filtrados = datos
+    .filter(r => mesElegido === "todos" ||
+      Number(r.fecha.substring(5,7)) - 1 === Number(mesElegido))
+    .sort((a,b) => b.fecha.localeCompare(a.fecha));
+
+  const historial = document.getElementById("historial");
+
+  if (!filtrados.length) {
+    historial.innerHTML =
+      '<p class="empty">No hay sudestadas registradas.</p>';
+    return;
+  }
+
+  historial.innerHTML = "";
+
+  filtrados.forEach(r => {
+    const elemento = document.createElement("div");
+    elemento.className = "event";
+
+    const partes = r.fecha.split("-");
+    const fechaTexto = `${partes[2]}/${partes[1]}/${partes[0]}`;
+
+    const fechaElemento = document.createElement("div");
+    fechaElemento.className = "event-date";
+    fechaElemento.textContent = "🌊 " + fechaTexto;
+
+    elemento.appendChild(fechaElemento);
+
+    if (r.descripcion) {
+      const detalle = document.createElement("div");
+      detalle.className = "event-description";
+      detalle.textContent = r.descripcion;
+      elemento.appendChild(detalle);
+    }
+
+    const boton = document.createElement("button");
+    boton.className = "delete";
+    boton.textContent = "Eliminar registro";
+
+    boton.addEventListener("click", () => {
+      if (confirm("¿Eliminar esta sudestada?")) {
+        registros = registros.filter(x => x.id !== r.id);
+        guardar();
+        actualizar();
+      }
+    });
+
+    elemento.appendChild(boton);
+    historial.appendChild(elemento);
+  });
+}
+
+anio.addEventListener("change", actualizar);
+filtroMes.addEventListener("change", actualizar);
+
+// Exportar
+document.getElementById("exportar").addEventListener("click", () => {
+  const archivo = new Blob(
+    [JSON.stringify(registros, null, 2)],
+    {type: "application/json"}
+  );
+
+  const url = URL.createObjectURL(archivo);
+  const enlace = document.createElement("a");
+
+  enlace.href = url;
+  enlace.download = "registro-sudestadas.json";
+  enlace.click();
+
+  URL.revokeObjectURL(url);
+});
+
+// Importar
+document.getElementById("importar").addEventListener("click", () => {
+  document.getElementById("archivo").click();
+});
+
+document.getElementById("archivo").addEventListener("change", async e => {
+  const archivo = e.target.files[0];
+  if (!archivo) return;
+
+  try {
+    const datos = JSON.parse(await archivo.text());
+
+    if (!Array.isArray(datos) ||
+        !datos.every(r =>
+          typeof r.id === "string" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(r.fecha) &&
+          (r.descripcion === undefined ||
+           typeof r.descripcion === "string")
+        )) {
+      throw new Error("Archivo inválido");
+    }
+
+    if (confirm("¿Reemplazar los registros actuales con los del archivo?")) {
+      registros = datos;
+      guardar();
+      prepararAnios();
+      actualizar();
+      alert("Datos importados correctamente.");
+    }
+  } catch {
+    alert("No se pudo importar el archivo.");
+  }
+
+  e.target.value = "";
+});
+
+prepararAnios();
+actualizar();
+</script>
+
+</body>
+</html>
